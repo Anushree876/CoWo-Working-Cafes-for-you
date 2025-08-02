@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courgette&family=Edu+QLD+Hand:wght@400..700&display=swap"
+        rel="stylesheet">
+    <link href="/static/assets/style.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="icon" href="/static/assets/images/coffee.svg" type="image/svg+xml">
+</head>
+
+<body>
+   
+    <div class="navbar navbar-dark bg-dark shadow-sm">
+        <div class="container"> <a href="{{ url_for('home_page')}}" class="navbar-brand d-flex align-items-center font heading"> 
+            <img src="/static/assets/images/coffee.svg" width="80" height="50">
+             <strong>  CoWo</strong> </a>  </div>
+    </div>
+    <img src="{{cafe.image}}"  alt="Full-width image" class="img-crop">
+    <div class="container px-4 py-5">
+
+        <div class="row row-cols-1 row-cols-md-2 align-items-md- fontcenter g-5 py-5">
+            <div class="col d-flex flex-column align-items-start gap-2">
+                <h2 class="fw-bold text-body-emphasis heading-2 font">{{ cafe.cafe_name }}</h2>
+                <p class="text-body-secondary font">{{ cafe.description }}</p> <a
+                    href="{{cafe.location}}" class="btn btn-primary btn-lg heading-4">Location</a>
+            </div>
+            <div class="col">
+                <div class="row row-cols-1 row-cols-sm-2 g-4">
+                    <div class="col d-flex flex-column gap-2">
+                        
+                        <h4 class="fw-semibold mb-0 text-body-emphasis heading-3 font"> <img src="/static/assets/images/coffee_emoji.svg" width="40" height="60" >Coffee</h4>
+                        <p class="text-body-secondary heading-4 font">{% for i in range (cafe.coffee)%}
+                            <img src="/static/assets/images/star.svg" width="30" height="20">
+                            {% endfor %}
+                        </p>
+                    </div>
+                    <div class="col d-flex flex-column gap-2">
+
+                        <h4 class="fw-semibold mb-0 text-body-emphasis heading-3 font"><img src="/static/assets/images/wifi_emojij.svg" width="40" height="60" >Wifi</h4>
+                        <p class="text-body-secondary heading-4 font">{% for i in range (cafe.wifi)%}
+                            <img src="/static/assets/images/star.svg" width="30" height="20">
+                            {% endfor %}</p>
+                    </div>
+                    <div class="col d-flex flex-column gap-2">
+
+                        <h4 class="fw-semibold mb-0 text-body-emphasis heading-3 font"><img src="/static/assets/images/clock_emoji.svg" width="40" height="60" >Timing</h4>
+                        <p class="text-body-secondary heading-4 font">{{cafe.open_time}} to {{cafe.close_time}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
+                <div class="col-md-4 d-flex align-items-center"> <a href="/"
+                        class="mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none lh-1" aria-label="Bootstrap">
+                        <svg class="bi" width="30" height="24" aria-hidden="true">
+                            <use xlink:href="#bootstrap"></use>
+                        </svg> </a> <span class="mb-3 mb-md-0 text-body-secondary">©Sip, search, discover☕</span> </div>
+                <ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
+                    <li class="ms-3"><a class="text-body-secondary" href="#" aria-label="Instagram"><svg class="bi"
+                                width="24" height="24" aria-hidden="true">
+                                <use xlink:href="#instagram"></use>
+                            </svg></a></li>
+                    <li class="ms-3"><a class="text-body-secondary" href="#" aria-label="Facebook"><svg class="bi"
+                                width="24" height="24">
+                                <use xlink:href="#facebook"></use>
+                            </svg></a></li>
+                </ul>
+            </footer>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script
+</body>
+</html>
